@@ -75,14 +75,16 @@ class Cron {
 
         global $wpdb;
 
-        $wpdb->query(
-            $wpdb->prepare(
-                "DELETE FROM {$wpdb->usermeta}
-                 WHERE meta_key = %s
-                 AND meta_value = ''",
-                LoginTracker::META_KEY
-            )
-        );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->query(
+    $wpdb->prepare(
+        "DELETE FROM {$wpdb->usermeta}
+         WHERE meta_key = %s
+         AND meta_value = ''",
+        LoginTracker::META_KEY
+    )
+);
     }
 
     public function get_cached() {

@@ -5,6 +5,8 @@
  * Version: 1.2.0
  * Author: kania0507
  * Text Domain: old-users-notifier
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -31,11 +33,6 @@ register_deactivation_hook( __FILE__, function() {
 
 add_action( 'plugins_loaded', function() {
 
-    load_plugin_textdomain(
-        'old-users-notifier',
-        false,
-        dirname( plugin_basename( __FILE__ ) ) . '/languages'
-    );
 
     ( new OldUsersNotifier\LoginTracker() )->init();
     ( new OldUsersNotifier\Admin() )->init();

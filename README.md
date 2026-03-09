@@ -1,28 +1,27 @@
-# Old Users Notifier
+#Old Users Notifier
 
 Secure WordPress plugin for detecting inactive users.
 
-## Features
+##Features
+Tracks last login using wp_login hook
+Detects inactive users by configurable days
+Role filtering
+Date sorting
+Admin AJAX (no REST API dependency)
+Modern React-based admin interface
 
-- Tracks last login using wp_login hook
-- Detects inactive users by configurable days
-- Role filtering
-- Date sorting
-- Admin AJAX (no REST)
-- Daily cron cache
-- Secure uninstall cleanup
+##Security
+Nonce protected endpoints
+Capability checks
+WordPress API only
+No external requests
+No tracking
 
-## Security
+##Performance
+Daily cron cache
+Optimized queries for typical WordPress installations
 
-- Nonce protected endpoints
-- Capability checks
-- WordPress API only
-- No external requests
-- No tracking
-
-## Performance
-
-For large installations (100k+ users), consider implementing a dedicated indexed table for login timestamps.
+For very large installations (100k+ users), consider implementing a dedicated indexed table for login timestamps.
 
 ## License
 

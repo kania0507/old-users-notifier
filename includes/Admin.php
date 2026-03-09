@@ -85,8 +85,13 @@ class Admin {
         }
 
         $days = isset($_POST['days']) ? absint($_POST['days']) : 180;
-        $role = isset($_POST['role']) ? sanitize_text_field($_POST['role']) : '';
-        $order = ($_POST['order'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+	$role = isset( $_POST['role'] )
+    ? sanitize_text_field( wp_unslash( $_POST['role'] ) )
+    : '';
+
+	$order = isset( $_POST['order'] )
+    ? sanitize_text_field( wp_unslash( $_POST['order'] ) )
+    : '';
 
         $date_limit = gmdate(
             'Y-m-d H:i:s',

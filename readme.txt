@@ -2,7 +2,7 @@
 Contributors: kania0507
 Tags: inactive users, last login, security, user management
 Requires at least: 6.0
-Tested up to: 6.5
+Tested up to: 6.9
 Requires PHP: 8.0
 Stable tag: 1.2.0
 License: GPLv2 or later
